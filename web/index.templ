@@ -43,16 +43,18 @@ templ base(title string, body templ.Component, impressum *config.Impressum, chal
             display: none;
             width: 90%;
             width: min(20rem, 90%);
-            height: 2rem;
+            height: 1.5rem;
             border-radius: 1rem;
             overflow: hidden;
             margin: 1rem 0 2rem;
+            outline-color: rgba(252,35,118,0.5);
             outline-offset: 2px;
-            outline: #b16286 solid 4px;
+            outline-style: solid;
+            outline-width: 3px;
         }
 
         .bar-inner {
-            background-color: #b16286;
+            background-color:rgb(252,35,118);
             height: 100%;
             width: 0;
             transition: width 0.25s ease-in;
@@ -84,8 +86,8 @@ templ base(title string, body templ.Component, impressum *config.Impressum, chal
 
 templ index() {
 	<div class="centered-div">
-		<img id="image" style="width:100%;max-width:256px;" src={ anubis.BasePrefix + "/.within.website/x/cmd/anubis/static/img/dumpling-wait.webp?cacheBuster=" + anubis.Version }/>
-		<img style="display:none;" style="width:100%;max-width:256px;" src={ anubis.BasePrefix + "/.within.website/x/cmd/anubis/static/img/dumpling.webp?cacheBuster=" + anubis.Version }/>
+		<img id="image" style="width:100%;max-width:256px;" src={ anubis.BasePrefix + "/.within.website/x/cmd/anubis/static/img/pensive.webp?cacheBuster=" + anubis.Version }/>
+		<img style="display:none;" style="width:100%;max-width:256px;" src={ anubis.BasePrefix + "/.within.website/x/cmd/anubis/static/img/happy.webp?cacheBuster=" + anubis.Version }/>
 		<p id="status">Loading...</p>
 		<script async type="module" src={ anubis.BasePrefix + "/.within.website/x/cmd/anubis/static/js/main.mjs?cacheBuster=" + anubis.Version }></script>
 		<div id="progress" role="progressbar" aria-labelledby="status">
@@ -118,7 +120,7 @@ templ index() {
 
 templ errorPage(message, mail, code string, localizer *localization.SimpleLocalizer) {
 	<div class="centered-div">
-		<img id="image" alt="Sad Anubis" style="width:100%;max-width:256px;" src={ anubis.BasePrefix + "/.within.website/x/cmd/anubis/static/img/dumpling-noai.webp?cacheBuster=" + anubis.Version }/>
+		<img id="image" alt="Sad Anubis" style="width:100%;max-width:256px;" src={ anubis.BasePrefix + "/.within.website/x/cmd/anubis/static/img/reject.webp?cacheBuster=" + anubis.Version }/>
 		<p>{ message }.</p>
 		if code != "" {
 			<code><pre>{ code }</pre></code>
@@ -141,7 +143,7 @@ templ StaticHappy(localizer *localization.SimpleLocalizer) {
     <img
             style="display:none;"
             style="width:100%;max-width:256px;"
-            src={ "/.within.website/x/cmd/anubis/static/img/dumpling.webp?cacheBuster=" +
+            src={ "/.within.website/x/cmd/anubis/static/img/happy.webp?cacheBuster=" +
     anubis.Version }
 		/>
 		<p>{ localizer.T("static_check_endpoint") }</p>
