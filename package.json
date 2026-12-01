@@ -35,7 +35,6 @@
     "baseline-browser-mapping": "^2.11.26",
     "cspell": "^10.3.5",
     "cssnano": "^9.1.0",
-    "cssnano-preset-advanced": "^9.1.0",
     "esbuild": "^0.28.2",
     "husky": "^9.1.7",
     "playwright": "^1.61.1",
