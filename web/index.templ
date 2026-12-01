@@ -79,6 +79,12 @@ templ base(title string, body templ.Component, impressum *config.Impressum, hone
               	href="https://techaro.lol"
               >Techaro</a>. Made with Love in Canada.
 						</p>
+						if impressum != nil {
+							<p>
+							@templ.Raw(impressum.Footer)
+							-- <a href={ templ.SafeURL(anubis.BasePrefix + fmt.Sprintf("%simprint", anubis.APIPrefix)) }>Imprint</a>
+							</p>
+						}
 					</div>
 				</footer>
 			</main>
